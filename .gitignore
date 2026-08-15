@@ -1,0 +1,17 @@
+# IDE
+.idea/
+.vscode/
+
+# Guías locales
+PDF-GUIAS/
+
+# Angular
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Maven
+**/target/
+
+# Logs
+*.log
