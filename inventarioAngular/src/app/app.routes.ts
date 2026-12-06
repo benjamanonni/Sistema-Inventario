@@ -7,5 +7,6 @@ export const routes: Routes = [
     {path: "productos",component: ProductoListaComponent},
     //si esta mal la path va redireccionado hacia producto
     {path: "",redirectTo: "productos",pathMatch: "full"},
-    {path: "agregar-producto",component: AgregarProducto}
+    {path: "agregar-producto",component: AgregarProducto},
+    {path: "editar-producto/:id",component: AgregarProducto}
 ];

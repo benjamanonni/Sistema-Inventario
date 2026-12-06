@@ -22,6 +22,10 @@ export class ProductoService {
 return this.clienteHttp.get<Producto>(`${this.urlBase}/${id}`);
 }
 
+  actualizarProducto(id: number, producto: Producto): Observable<Producto> {
+    return this.clienteHttp.put<Producto>(`${this.urlBase}/${id}`, producto);
+  }
+
   eliminarProducto(id: number): Observable<Object> {
 return this.clienteHttp.delete(`${this.urlBase}/${id}`);
 }

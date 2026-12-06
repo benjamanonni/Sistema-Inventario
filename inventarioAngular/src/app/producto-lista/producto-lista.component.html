@@ -1,33 +1,24 @@
-<!-- <p>Cantidad de productos: {{ productos.length }}</p>
-<p>{{ productos[0]?.descripcion }}</p> -->
 <div class="container">
-    <div class="container text-center" style="margin: 30px;">
-        <h3>sistema de inventario</h3>
-    </div>
+    <h3 class="text-center my-4">Sistema de inventario</h3>
+    @if (error()) { <p class="alert alert-danger" role="alert">{{error()}}</p> }
+    @if (cargando()) { <p role="status">Cargando productos...</p> }
+    @else {
+    <div class="table-responsive">
     <table class="table table-striped table-hover align-middle">
-        <thead>
-            <tr>
-                <th scope="col">id</th>
-                <th scope="col">descripcion</th>
-                <th scope="col">precio</th>
-                <th scope="col">cantidad</th>
-            </tr>
-        </thead>
+        <thead><tr><th scope="col">ID</th><th scope="col">Descripción</th><th scope="col">Precio</th><th scope="col">Cantidad</th><th scope="col">Acciones</th></tr></thead>
         <tbody>
-            @for (producto of productos; track producto.id){
+        @for (producto of productos(); track producto.id) {
             <tr>
                 <th scope="row">{{producto.id}}</th>
-                <td>{{producto.descripcion}}</td>
-                <td>{{producto.precio}}</td>
-                <td>{{producto.cantidad}}</td>
-            <td class="text-center">
-                <div>
-                    <button (click)="eliminarProducto(producto.id)"
-                        class="btn btn-danger btn-sm">Eliminar</button>
-                </div>
-            </td>
+                <td>{{producto.descripcion}}</td><td>{{producto.precio}}</td><td>{{producto.cantidad}}</td>
+                <td>
+                    <a [routerLink]="['/editar-producto', producto.id]" class="btn btn-outline-primary btn-sm me-2">Editar</a>
+                    <button (click)="eliminarProducto(producto.id)" class="btn btn-danger btn-sm">Eliminar</button>
+                </td>
             </tr>
-        }
+        } @empty { <tr><td colspan="5">No hay productos registrados.</td></tr> }
         </tbody>
     </table>
+    </div>
+    }
 </div>

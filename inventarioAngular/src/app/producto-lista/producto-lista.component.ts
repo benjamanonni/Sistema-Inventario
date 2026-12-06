@@ -1,45 +1,35 @@
-
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Producto } from '../Producto';
 import { ProductoService } from '../Producto.service';
 
 @Component({
     selector: 'app-producto-lista',
     standalone: true,
-    imports: [],
+    imports: [RouterLink],
     templateUrl: './producto-lista.component.html'
 })
 export class ProductoListaComponent {
-    productos!: Producto[];
+    productos = signal<Producto[]>([]);
+    error = signal('');
+    cargando = signal(true);
     private productosServicio = inject(ProductoService);
-    //metodo para cargar productos al inicializar
-    ngOnInit() {
-        //cargamos los productos
-        this.obtenerProductos();
 
-    }
+    ngOnInit() { this.obtenerProductos(); }
+
     private obtenerProductos(): void {
+        this.cargando.set(true);
+        this.error.set('');
         this.productosServicio.obtenerProductosLista().subscribe({
-            //cuando llegue un valor correcto guardalo
-            next: (datos) => {
-                this.productos = datos;
-            },
-            // next: datos => {
-            //     console.log("Datos recibidos:", datos);
-            //     this.productos = datos;
-            // },
-            error: (error) => {
-                console.error("Error al obtener los productos", error);
-            }
+            next: datos => { this.productos.set(datos); this.cargando.set(false); },
+            error: () => { this.error.set('No se pudieron cargar los productos.'); this.cargando.set(false); }
         });
     }
-    eliminarProducto(id: number) {
-        this.productosServicio.eliminarProducto(id).subscribe(
-            {
-                next: (datos) => this.obtenerProductos(),
-                error: (errores) => console.log(errores)
-            }
-        );
-    }
 
+    eliminarProducto(id: number) {
+        this.productosServicio.eliminarProducto(id).subscribe({
+            next: () => this.obtenerProductos(),
+            error: () => this.error.set('No se pudo eliminar el producto.')
+        });
+    }
 }
