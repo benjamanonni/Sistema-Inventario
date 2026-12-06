@@ -66,7 +66,7 @@ Desde `inventarios/`, ejecutar `./mvnw spring-boot:run` (Windows: `mvnw.cmd spri
 
 ## Alcance y reproducibilidad
 
-El diagrama representa la arquitectura descrita por el proyecto. Se revisaron los archivos de configuración, controlador, servicio y cliente HTTP. Falta verificar la ejecución y la compatibilidad efectiva de dependencias.
+El diagrama representa la arquitectura descrita por el proyecto. Se revisaron los archivos de configuración, controlador, servicio y cliente HTTP. La compilación y las pruebas unitarias iniciales se verificaron en CI; falta verificar la ejecución integrada con MySQL.
 
 Para una ejecución local se necesitará configurar el backend y una base MySQL de prueba, instalar las dependencias del frontend y comprobar la URL de la API. No utilizar credenciales ni datos de producción.
 
@@ -75,13 +75,13 @@ Para una ejecución local se necesitará configurar el backend y una base MySQL 
 - Validar el arranque desde un clon limpio y el esquema inicial MySQL.
 - Verificar la edición, los estados de carga y las validaciones de extremo a extremo.
 - Describir los endpoints con ejemplos de solicitudes y respuestas verificados.
-- Ejecutar y ampliar las pruebas unitarias iniciales del servicio y añadir pruebas de integración para las operaciones CRUD.
+- Ampliar las pruebas unitarias del servicio y añadir pruebas de integración para las operaciones CRUD.
 - Verificar validaciones, gestión de errores, configuración y seguridad antes de un despliegue público.
 
 ## Estado
 
-Proyecto de aprendizaje. La documentación existente describe las funcionalidades; esta revisión no confirma todavía su ejecución ni la cobertura de pruebas.
+Proyecto de aprendizaje. La documentación existente describe las funcionalidades; la compilación y las tres pruebas unitarias iniciales están verificadas, no la ejecución integral ni la cobertura.
 
 ## Pruebas iniciales
 
-`ProductoServicioTests` cubre lista vacía, rechazo de precio negativo y edición de un ID inexistente. Ejecutar desde `inventarios/`: `./mvnw -Dtest=ProductoServicioTests test` (Windows: `mvnw.cmd -Dtest=ProductoServicioTests test`). El test de contexto existente requiere configuración MySQL. Las pruebas y la compilación están pendientes de ejecución; no se afirma que hayan pasado.
+`ProductoServicioTests` cubre lista vacía, rechazo de precio negativo y edición de un ID inexistente. Ejecutar desde `inventarios/`: `./mvnw -Dtest=ProductoServicioTests test` (Windows: `mvnw.cmd -Dtest=ProductoServicioTests test`). El test de contexto existente requiere configuración MySQL. [GitHub Actions — ejecución exitosa](https://github.com/benjamanonni/Sistema-Inventario/actions/runs/47595339386): 3 pruebas del servicio aprobadas, 0 fallos; instalación y compilación de Angular exitosas. El test de contexto MySQL y las pruebas end-to-end no fueron ejecutados.
